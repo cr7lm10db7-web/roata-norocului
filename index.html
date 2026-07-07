@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roata Pernuț 🌸</title>
+    <meta name="description" content="Roata Pernuț – o roată a norocului zilnică pentru relații la distanță">
+    <meta name="theme-color" content="#0d0e15">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Test mode toggle (for developer/tester use) -->
+    <button class="btn-test" id="test-mode-toggle" onclick="window.Roata.app.toggleTestMode()">Mod Test: INACTIV</button>
+
+    <div id="app">
+        <main class="main-container">
+            
+            <!-- Header -->
+            <header class="header">
+                <h1 class="header__title">Roata Pernuț</h1>
+                <p class="header__subtitle">Superbet/SuperLiviu</p>
+            </header>
+
+            <!-- Playground (Wheel + Controls) -->
+            <section class="wheel-playground" aria-label="Jocul Roata Norocului">
+                
+                <div class="wheel-wrapper">
+                    <!-- Top Indicator Arrow -->
+                    <div class="wheel-indicator"></div>
+                    <!-- Wheel Canvas -->
+                    <canvas id="wheel-canvas" width="380" height="380"></canvas>
+                </div>
+
+                <div class="controls">
+                    <!-- Spin Button -->
+                    <button class="btn-spin" id="spin-btn" onclick="window.Roata.app.declansareSpin()">
+                        ÎNVÂRTE ROATA
+                    </button>
+
+                    <!-- Cooldown countdown display -->
+                    <div class="cooldown-box" id="cooldown-box" style="display: none;">
+                        <p class="cooldown-text">Următoarea învârtire se deblochează în</p>
+                        <div class="cooldown-timer" id="timer-display">00:00:00</div>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts (order is critical) -->
+    <script src="js/icons.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/wheel.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
